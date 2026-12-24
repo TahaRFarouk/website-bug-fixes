@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 website bugs, fixed</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9edf0; color: #20262b; font: 17px/1.55 system-ui, "Segoe UI", Arial, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 48px 20px 72px; }
+h1 { margin: 0 0 12px; font-size: clamp(34px, 6vw, 54px); line-height: 1.05; letter-spacing: -.02em; }
+h2 { margin: 56px 0 18px; font-size: 28px; }
+a { color: #084f8f; }
+:focus-visible { outline: 3px solid #0b63b0; outline-offset: 2px; }
+.intro { max-width: 640px; margin: 0; font-size: 19px; }
+.phones { display: flex; flex-wrap: wrap; gap: 32px 56px; margin-top: 36px; }
+figure { margin: 0; width: min(375px, 100%); }
+figcaption { margin-bottom: 10px; font-size: 20px; font-weight: 700; }
+iframe { display: block; width: 100%; height: 600px; border: 8px solid #20262b; border-radius: 26px; background: #fff; }
+.bugs { margin: 0; padding: 0; list-style: none; background: #fff; border-radius: 8px; }
+.bugs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 32px; padding: 22px 24px; border-bottom: 1px solid #ccd4da; }
+.bugs li:last-child { border: 0; }
+h3 { margin: 0 0 4px; font-size: 18px; }
+.bugs p { margin: 0; }
+pre { margin: 0; font: 14px/1.6 Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+del, ins { display: block; padding: 5px 10px; text-decoration: none; }
+del { background: #fbe0dc; } ins { background: #d6efdd; }
+del::before { content: "- "; } ins::before { content: "+ "; }
+@media (max-width: 700px) { .bugs li { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>One small page, 9 bugs, all fixed</h1>
+  <p class="intro">I made a page for an invented bike repair shop, broke it with bugs that real websites often have, then fixed each one. Try both versions: open the menu, add two services and send the form.</p>
+
+  <div class="phones">
+    <figure><figcaption>Before</figcaption><iframe src="before/index.html" title="Broken version"></iframe><p><a href="before/index.html">Open the broken version</a></p></figure>
+    <figure><figcaption>After</figcaption><iframe src="after/index.html" title="Fixed version"></iframe><p><a href="after/index.html">Open the fixed version</a></p></figure>
+  </div>
+
+  <h2>What was wrong</h2>
+  <ol class="bugs">
+    <li><div><h3>1. The page is too wide on phones</h3><p>The top section always had the same width, and phones were not told to use their own.</p></div>
+      <pre><del>.hero { width: 1100px; }</del><ins>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</ins></pre></li>
+    <li><div><h3>2. The menu button does nothing</h3><p>JavaScript and CSS used two different class names.</p></div>
+      <pre><del>menu.classList.toggle('open')</del><ins>menu.classList.toggle('is-open', open)</ins></pre></li>
+    <li><div><h3>3. The menu opens behind the page</h3><p>The yellow section was on a higher layer than the header.</p></div>
+      <pre><del>.hero { z-index: 2; }</del><ins>.top { z-index: 3; }</ins></pre></li>
+    <li><div><h3>4. 15 + 20 gives 1520</h3><p>Input values are text, so they were joined instead of added.</p></div>
+      <pre><del>total += picked.value</del><ins>total += Number(box.value)</ins></pre></li>
+    <li><div><h3>5. The last review is followed by an empty one</h3><p>The counter kept going after the end of the list.</p></div>
+      <pre><del>current = current + 1</del><ins>current = (current + 1) % reviews.length</ins></pre></li>
+    <li><div><h3>6. The service boxes break the layout</h3><p>Floated boxes had different heights, and the total slid up beside them.</p></div>
+      <pre><del>.service { float: left; width: 32%; }</del><ins>.services { display: grid; }</ins></pre></li>
+    <li><div><h3>7. Pale yellow text on yellow</h3><p>The sentence under the title was almost impossible to read.</p></div>
+      <pre><del>color: #fbe28f</del><ins>color: #20262b</ins></pre></li>
+    <li><div><h3>8. Buttons are too small for a finger</h3><p>They are now at least 44 pixels high.</p></div>
+      <pre><del>padding: 4px 8px</del><ins>min-height: 44px</ins></pre></li>
+    <li><div><h3>9. Sending the form deletes the message</h3><p>The page reloaded, and an empty form was accepted.</p></div>
+      <pre><del>addEventListener('submit', function () { … })</del><ins>event.preventDefault()</ins><ins>&lt;input type="email" required&gt;</ins></pre></li>
+  </ol>
+</main>
+</body>
+</html>

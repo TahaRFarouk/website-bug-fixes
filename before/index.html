@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pedal Point bike repair (broken version)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home">Pedal Point</a>
+  <button class="menu-button" type="button">Menu</button>
+  <nav class="menu">
+    <a href="#prices">Prices</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <h1>Your bike, fixed by tomorrow</h1>
+    <p>Bring it before noon and ride it home the next day.</p>
+  </section>
+
+  <section id="prices">
+    <h2>Work out your price</h2>
+    <div class="services">
+      <div class="service">
+        <h3>Brakes</h3>
+        <p>New pads and cables, adjusted and tested.</p>
+        <input type="checkbox" class="pick" value="15"> 15 €
+      </div>
+      <div class="service">
+        <h3>Gears</h3>
+        <p>Cleaned and set, so every change is smooth.</p>
+        <input type="checkbox" class="pick" value="20"> 20 €
+      </div>
+      <div class="service">
+        <h3>Full check</h3>
+        <p>Every part checked, tightened and oiled, with a list of anything that needs replacing soon.</p>
+        <input type="checkbox" class="pick" value="35"> 35 €
+      </div>
+    </div>
+    <p class="total">Total: <span id="total">0</span> €</p>
+  </section>
+
+  <section id="reviews">
+    <h2>Reviews</h2>
+    <p id="review"></p>
+    <button id="next" type="button">Next review</button>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form id="contact-form">
+      <input name="email" placeholder="Your email">
+      <textarea name="message" placeholder="What is wrong with your bike?"></textarea>
+      <button>Send</button>
+      <p id="form-result"></p>
+    </form>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

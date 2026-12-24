@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.5 system-ui, "Segoe UI", Arial, sans-serif; color: #20262b; }
+h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; }
+h2 { margin: 0 0 16px; font-size: 26px; }
+h3 { margin: 0; }
+
+.top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; background: #fff; }
+.logo { font-size: 22px; font-weight: 800; color: #20262b; text-decoration: none; }
+.menu a { margin-left: 20px; color: #20262b; }
+.menu-button { display: none; }
+
+.hero { position: relative; z-index: 2; width: 1100px; padding: 72px 24px; background: #f4c430; }
+.hero p { margin: 0; color: #fbe28f; }
+
+section { padding: 40px 24px; }
+
+.service { float: left; width: 32%; margin-right: 1%; padding: 18px; border: 2px solid #20262b; }
+.total { font-size: 22px; font-weight: 700; }
+
+button { padding: 4px 8px; border: 0; background: #20262b; color: #fff; font: inherit; }
+input[name], textarea { display: block; width: 100%; max-width: 480px; margin-bottom: 12px; padding: 10px; font: inherit; }
+
+@media (max-width: 640px) {
+  .menu-button { display: block; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1; padding: 12px 24px; background: #fff; }
+  .menu.is-open { display: block; }
+  .menu a { display: block; margin: 0; padding: 10px 0; }
+}
